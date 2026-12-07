@@ -750,6 +750,10 @@ p.trustln.tl2 a{display:flex;flex-direction:row;align-items:center;justify-conte
 p.trustln.tl2 .tb{width:auto;height:auto;background:none;border-radius:0}
 p.trustln.tl2 .tb svg{width:15px;height:15px;fill:#1E9E55;transform:none}
 @media (max-width:379px){p.trustln.tl2 a{font-size:11.5px;gap:3px}p.trustln.tl2 .tb svg{width:14px;height:14px}}
+#hxSub{display:none}
+#topbtns .btn{height:40px;font-size:15px}#topbtns .btn svg{width:18px;height:18px}
+@media (min-width:720px){#topbtns .btn{height:42px}}
+#biz{display:none!important}
 </style>
 <script type="text/javascript">
     (function(c,l,a,r,i,t,y){
@@ -786,7 +790,7 @@ fit();addEventListener("resize",fit);if(document.fonts&&document.fonts.ready)doc
 <script>(function(){var q=document.querySelectorAll("#grs .grs-q"),i=0;if(q.length<2)return;setInterval(function(){q[i].classList.remove("on");i=(i+1)%q.length;q[i].classList.add("on");},4500);})();</script>
 
 <p class="trustln tl2"><a href="#tracking"><em class="tb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 017 7c0 5.2-7 13-7 13S5 14.2 5 9a7 7 0 017-7zm0 4.5a2.5 2.5 0 100 5 2.5 2.5 0 000-5z"/></svg></em>Live tracking</a><a class="tb-open"><em class="tb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 110 20 10 10 0 010-20zm0 2a8 8 0 100 16 8 8 0 000-16zm1 3v4.6l3.2 3.2-1.4 1.4L11 12.4V7h2z"/></svg></em>Open 365 days</a><a href="#insured"><em class="tb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.4 9.4-8 11-4.6-1.6-8-6-8-11V5l8-3zm-1.2 13.2l5.4-5.4-1.4-1.4-4 4-1.8-1.8-1.4 1.4 3.2 3.2z"/></svg></em>Fully insured</a></p>
-<button type="button" class="wcu-btn" id="wcuBtn" aria-haspopup="dialog">Why choose us?<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+
 <div class="thx-back" id="thxBack" role="dialog" aria-modal="true" aria-labelledby="thxT"><div class="thx"><div class="thx-tick"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h3 id="thxT">Thank you!</h3><p>Your quote request is in. We'll be in touch shortly to confirm your price.</p><button type="button" id="thxClose">Done</button></div></div>
 
 <div id="gallery"><div class="slider" id="slider"><div class="frame"><div class="track" id="track" tabindex="0" aria-label="Photos of our work">
@@ -823,8 +827,8 @@ fit();addEventListener("resize",fit);if(document.fonts&&document.fonts.ready)doc
         <label><input type="radio" name="crew" value="2">2 men &amp; van</label>
       </div></div>
     <div class="f"><label for="mvh">How many hours do you need?</label>
-      <select id="mvh"><option value="2" selected>2 hours (minimum)</option><option value="3">3 hours</option><option value="4">4 hours</option><option value="5">5 hours</option><option value="6">6 hours</option><option value="7">7 hours</option><option value="8">8 hours</option><option value="10">10 hours</option></select></div>
-    <p class="mvrates" id="mvRates"><b>1 man and a van, £60/hr</b>, 2 hour minimum. Book 4 hours or more and it drops to £50/hr. Great for a few items, a single room or a quick job. Moving home? Choose House move for a proper quote.</p>
+      <select id="mvh"><option value="si">Single item (from £60)</option><option value="2" selected>2 hours (minimum)</option><option value="3">3 hours</option><option value="4">4 hours</option><option value="5">5 hours</option><option value="6">6 hours</option><option value="7">7 hours</option><option value="8">8 hours</option><option value="10">10 hours</option></select></div>
+    <p class="mvrates" id="mvRates"><b>1 man and a van, £60/hr</b>, 2 hour minimum. Book 4 hours or more and it drops to £50/hr. Great for a few items, a single room or a quick job. Just one item? Pick <b>Single item</b> above, from £60. Moving home? Choose House move for a proper quote.</p>
   </div>
   <div id="hmFields">
     <div class="f"><label for="size">House size</label>
@@ -892,19 +896,7 @@ fit();addEventListener("resize",fit);if(document.fonts&&document.fonts.ready)doc
 </main>
 
 
-<div class="wcu-back" id="wcuBack"><div class="wcu" role="dialog" aria-modal="true" aria-labelledby="wcuT">
-<button class="wcu-x" id="wcuX" type="button" aria-label="Close">&times;</button>
-<h3 id="wcuT">Why choose Big Moves?</h3>
-<ul>
-<li><em><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 017 7c0 5.2-7 13-7 13S5 14.2 5 9a7 7 0 017-7zm0 4.5a2.5 2.5 0 100 5 2.5 2.5 0 000-5z"/></svg></em><div><b>Live van tracking</b><span>So you know where we are at all times.</span></div></li>
-<li><em><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.4 9.4-8 11-4.6-1.6-8-6-8-11V5l8-3zm-1.2 13.2l5.4-5.4-1.4-1.4-4 4-1.8-1.8-1.4 1.4 3.2 3.2z"/></svg></em><div><b>Fully insured</b><span>Your belongings are covered from pickup to drop-off.</span></div></li>
-<li><em><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11V7a3 3 0 013-3h10a3 3 0 013 3v4a3 3 0 012 2.8V19h-2v-2H4v2H2v-5.2A3 3 0 014 11zm2 0h12V7a1 1 0 00-1-1H7a1 1 0 00-1 1v4z"/></svg></em><div><b>Free furniture protection</b><span>Blankets and mattress covers included on every move.</span></div></li>
-<li><em><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h2v2h6V2h2v2h2a2 2 0 012 2v13a2 2 0 01-2 2H5a2 2 0 01-2-2V6a2 2 0 012-2h2V2zm12 8H5v9h14v-9zm-8.3 7.4L7.6 14.3 9 12.9l1.7 1.7 4.3-4.3 1.4 1.4-5.7 5.7z"/></svg></em><div><b>Free date changes</b><span>Plans move? Change your date at no extra cost.</span></div></li>
-<li><em><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 110 20 10 10 0 010-20zm0 2a8 8 0 100 16 8 8 0 000-16zm1 3v4.6l3.2 3.2-1.4 1.4L11 12.4V7h2z"/></svg></em><div><b>Guaranteed availability</b><span>Open 365 days, including Christmas and New Year.</span></div></li>
-</ul>
-<button type="button" class="wcu-go" id="wcuGo">Get my instant price</button>
-</div></div>
-<script>(function(){var b=document.getElementById("wcuBack"),o=function(){b.classList.add("open")},c=function(){b.classList.remove("open")};document.getElementById("wcuBtn").onclick=o;document.getElementById("wcuX").onclick=c;b.onclick=function(e){if(e.target===b)c()};document.getElementById("wcuGo").onclick=function(){c();var q=document.getElementById("quote");if(q)q.scrollIntoView({behavior:"smooth",block:"start"})};document.addEventListener("keydown",function(e){if(e.key==="Escape")c()});})();</script>
+
 <div class="fc off" id="fc">
   <div class="fc-rt" id="fcRt" hidden><i aria-hidden="true"></i><span><small>Replies in</small>under 5 mins</span></div>
   <div class="fc-row">
@@ -1051,6 +1043,18 @@ function getMiles(){
 }
 function calc(){
   if ($("seg").querySelector("input:checked").value === "mv"){
+    if ($("mvh").value === "si"){
+      const cr1 = mvCrew(), w1 = cr1 === 1 ? "1 man and a van" : "2 lads and a van", t1 = cr1 === 1 ? 60 : 80;
+      current = {mv:true, si:true, size:"Single item", lo:t1, hi:t1, crew:cr1, van:"1 van", dur:1};
+      $("price").classList.remove("wait");
+      $("lock").hidden = false;
+      $("price").textContent = "£" + t1;
+      $("detail").innerHTML = "<b>" + w1 + "</b> for <b>a single item</b>, fixed price.";
+      $("mvRates").innerHTML = "<b>Single item, from £60.</b> One man if you can give us a hand carrying, or two of us for £80 if it's heavy. Sofas, beds, wardrobes, appliances and more.";
+      $("sline").innerHTML = cr1 === 1 ? "Heavy item? Choose <b>2 men &amp; van</b> for £80." : "Two of us do all the lifting.";
+      $("qnote").textContent = "Fixed price for one item, local to Bolton. Further away? We'll confirm your price.";
+      return;
+    }
     const h = +$("mvh").value, r = mvRate(h), tot = h * r, cr = mvCrew(), T = mvTiers();
     const who = cr === 1 ? "1 man and a van" : "2 lads and a van";
     const nx = T.slice().reverse().find(t => t[0] > h);
@@ -1059,7 +1063,7 @@ function calc(){
     $("lock").hidden = false;
     $("price").textContent = "£" + tot.toLocaleString("en-GB");
     $("detail").innerHTML = "<b>" + who + "</b> for <b>" + h + " hours</b> at <b>£" + r + " per hour</b>.";
-    $("mvRates").innerHTML = "<b>" + who + ", £" + T[T.length-1][1] + "/hr</b>, 2 hour minimum. Book 4 hours or more and it drops to £" + T[0][1] + "/hr. Great for a few items, a single room or a quick job. Moving home? Choose House move for a proper quote.";
+    $("mvRates").innerHTML = "<b>" + who + ", £" + T[T.length-1][1] + "/hr</b>, 2 hour minimum. Book 4 hours or more and it drops to £" + T[0][1] + "/hr. Great for a few items, a single room or a quick job. Just one item? Pick <b>Single item</b> above, from £60. Moving home? Choose House move for a proper quote.";
     $("sline").innerHTML = nx ? "Book " + nx[0] + " hours and the rate drops to <b>£" + nx[1] + "/hr</b>." : "You're on our best hourly rate.";
     $("qnote").textContent = "Charged by the hour with a 2 hour minimum. Pick your best guess and we'll confirm.";
     return;
@@ -1095,6 +1099,7 @@ function calc(){
 function quoteLines(){
   const q = current, L = [];
   if (q.lo == null) return ["Quote request"];
+  if (q.si){ return ["Type: Single item, " + (q.crew === 1 ? "1 man and a van (customer helps carry)" : "2 lads and a van"), "Estimate: £" + q.lo]; }
   if (q.mv){ return ["Type: Man & van (" + (q.crew === 1 ? "1 man" : "2 lads") + " and a van)", "Hours: " + q.hrs + " at £" + q.rate + "/hr", "Estimate: £" + q.lo]; }
   L.push("Type: House move");
   L.push("Property: " + $("size").selectedOptions[0].text);
