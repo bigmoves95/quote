@@ -754,6 +754,27 @@ p.trustln.tl2 .tb svg{width:15px;height:15px;fill:#1E9E55;transform:none}
 #topbtns .btn{height:40px;font-size:15px}#topbtns .btn svg{width:18px;height:18px}
 @media (min-width:720px){#topbtns .btn{height:42px}}
 #biz{display:none!important}
+/* estimate label + info popover */
+.pr-row{display:flex;align-items:center;flex-wrap:wrap;column-gap:14px;row-gap:2px}
+.est{position:relative;display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:rgba(255,255,255,.75);white-space:nowrap}
+.est-q{display:inline-grid;place-items:center;width:20px;height:20px;padding:0;margin:0;border-radius:50%;border:1.5px solid currentColor;background:transparent;color:inherit;cursor:pointer;opacity:.85;transition:background .2s,color .2s,opacity .2s,transform .15s;position:relative}
+.est-q::before{content:"";position:absolute;inset:-12px}
+.est-q svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.est-q:hover,.est-q[aria-expanded="true"]{opacity:1;background:#fff;color:#13307a;border-color:#fff}
+.est-q:active{transform:scale(.92)}
+.est-q:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.est-tip{position:fixed;z-index:9999;left:0;top:0;width:max-content;max-width:min(260px,calc(100vw - 24px));padding:10px 12px;border-radius:12px;background:#0F1B33;color:#fff;font-family:inherit;font-size:13px;font-weight:500;line-height:1.4;letter-spacing:0;text-transform:none;white-space:normal;box-shadow:0 14px 34px -8px rgba(5,12,30,.6);border:1px solid rgba(255,255,255,.1);opacity:0;visibility:hidden;transform:translateY(var(--dy,-4px)) scale(.97);transition:opacity .18s,transform .18s,visibility .18s;pointer-events:none}
+.est-tip.on{opacity:1;visibility:visible;transform:none;pointer-events:auto}
+.est-tip::before{content:"";position:absolute;left:var(--ax,50%);width:10px;height:10px;margin-left:-5px;background:#0F1B33;transform:rotate(45deg)}
+.est-tip.below::before{top:-6px;border-left:1px solid rgba(255,255,255,.1);border-top:1px solid rgba(255,255,255,.1)}
+.est-tip.above{--dy:4px}.est-tip.above::before{bottom:-6px;border-right:1px solid rgba(255,255,255,.1);border-bottom:1px solid rgba(255,255,255,.1)}
+.est-fq{font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;font-weight:700;color:rgba(255,255,255,.7);gap:5px;padding-left:8px;border-left:1px solid rgba(255,255,255,.2);flex:none}
+.est-fq .est-q{width:16px;height:16px;border-width:1.3px}.est-fq .est-q svg{width:12px;height:12px}
+.est-sh{display:flex;width:max-content;margin-top:4px;font-size:12.5px;color:var(--mute)}
+.est-sh .est-q:hover,.est-sh .est-q[aria-expanded="true"]{background:var(--kraft-d);color:#fff;border-color:var(--kraft-d)}
+.est-sh .est-q:focus-visible{outline-color:var(--kraft)}
+@media (max-width:400px){.fq-l .fq-d .g + .g{display:none}}
+@media (prefers-reduced-motion:reduce){.est-tip{transition:none;transform:none}}
 </style>
 <script type="text/javascript">
     (function(c,l,a,r,i,t,y){
@@ -859,7 +880,7 @@ fit();addEventListener("resize",fit);if(document.fonts&&document.fonts.ready)doc
 
 <section class="quote" aria-live="polite">
   <p class="step"><i>2</i>Your estimate</p>
-  <div class="price" id="price">–</div>
+  <div class="pr-row"><div class="price" id="price">–</div><span class="est">This is an estimate<button type="button" class="est-q" aria-label="About this estimate" aria-expanded="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.6 5.9a2.45 2.45 0 114.3 1.6c-.8.8-1.9 1.2-1.9 2.6"/><circle cx="8" cy="12.6" r=".35"/></svg></button></span></div>
   <p class="meta" id="detail"></p>
   <p class="meta" id="sline"></p>
   <div class="lock" id="lock" hidden>
@@ -908,7 +929,7 @@ fit();addEventListener("resize",fit);if(document.fonts&&document.fonts.ready)doc
 <div class="sh-back" id="shBack"></div>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shT">
   <div class="sh-grab"></div>
-  <div class="sh-top"><div><h3 id="shT">Submit your details</h3><span class="sh-p" id="shP"></span></div><button class="sh-x" id="shX" type="button" aria-label="Close">&times;</button></div>
+  <div class="sh-top"><div><h3 id="shT">Submit your details</h3><span class="sh-p" id="shP"></span><span class="est est-sh">This is an estimate<button type="button" class="est-q" aria-label="About this estimate" aria-expanded="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.6 5.9a2.45 2.45 0 114.3 1.6c-.8.8-1.9 1.2-1.9 2.6"/><circle cx="8" cy="12.6" r=".35"/></svg></button></span></div><button class="sh-x" id="shX" type="button" aria-label="Close">&times;</button></div>
   <div class="f"><label for="sName">Your name</label><input id="sName" type="text" autocomplete="name"></div>
   <div class="f"><label for="sPhone">Phone number</label><input id="sPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="e.g. 07123 456789"></div>
   <p class="fine" style="margin:0 0 12px">We'll only use your details to contact you about this quote.</p>
@@ -919,7 +940,7 @@ fit();addEventListener("resize",fit);if(document.fonts&&document.fonts.ready)doc
 </div>
 <div class="fq off" id="fq" aria-live="polite">
   <div class="fq-in" id="fqIn">
-    <div class="fq-t"><div class="fq-l"><span>Live</span><div class="fq-d" id="fqD"></div></div><div class="fq-p" id="fqP">–</div></div>
+    <div class="fq-t"><div class="fq-l"><span>Live</span><span class="est est-fq">Estimate<button type="button" class="est-q" aria-label="About this estimate" aria-expanded="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.6 5.9a2.45 2.45 0 114.3 1.6c-.8.8-1.9 1.2-1.9 2.6"/><circle cx="8" cy="12.6" r=".35"/></svg></button></span><div class="fq-d" id="fqD"></div></div><div class="fq-p" id="fqP">–</div></div>
     <span class="fq-w" id="fqW"><button class="fq-btn" id="fqB" type="button">Submit<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></span>
   </div>
 </div>
@@ -1462,5 +1483,24 @@ const OUT = "AB10,57.135,-2.117;AB11,57.139,-2.091;AB12,57.101,-2.111;AB13,57.10
   new MutationObserver(function(){if(!sheet.classList.contains("open")&&window.__cb){window.__cb=false;T.textContent=orig;note.hidden=true;}}).observe(sheet,{attributes:true,attributeFilter:["class"]});
 })();
 </script>
+<script>(function(){
+var tip=document.createElement("div");tip.className="est-tip";tip.setAttribute("role","tooltip");tip.id="estTip";document.body.appendChild(tip);var cur=null;
+function tipText(){var m=document.querySelector('input[name="mode"]:checked'),h=document.getElementById("mvh");
+if(m&&m.value==="mv"){return h&&h.value==="si"?"Based on a typical single item. We confirm your price once we know what it is.":"Based on the hours you pick. We confirm your final price once we know what's moving.";}
+return "Based on a typical move for your home size. We confirm your fixed price once we know what's moving.";}
+function close(){if(!cur)return;cur.setAttribute("aria-expanded","false");cur.removeAttribute("aria-describedby");cur=null;tip.classList.remove("on");}
+function open(q){close();cur=q;tip.textContent=tipText();tip.classList.remove("above","below");
+var r=q.getBoundingClientRect(),vw=document.documentElement.clientWidth,up=!!q.closest(".fq");
+tip.style.left="0px";tip.style.top="0px";var w=tip.offsetWidth,h=tip.offsetHeight,cx=r.left+r.width/2;
+var x=Math.max(12,Math.min(vw-12-w,cx-w*0.5)),y=up?r.top-h-12:r.bottom+12;
+if(!up&&y+h>window.innerHeight-90){up=true;y=r.top-h-12;}
+tip.classList.add(up?"above":"below");tip.style.left=x+"px";tip.style.top=y+"px";tip.style.setProperty("--ax",Math.max(14,Math.min(w-14,cx-x))+"px");
+q.setAttribute("aria-expanded","true");q.setAttribute("aria-describedby","estTip");requestAnimationFrame(function(){tip.classList.add("on");});}
+document.addEventListener("click",function(ev){var q=ev.target.closest&&ev.target.closest(".est-q");
+if(q){ev.preventDefault();ev.stopPropagation();if(cur===q)close();else open(q);return;}
+if(!(ev.target.closest&&ev.target.closest(".est-tip")))close();},true);
+document.addEventListener("keydown",function(e){if(e.key==="Escape")close();});
+window.addEventListener("scroll",close,{passive:true});window.addEventListener("resize",close);
+})();</script>
 </body>
 </html>
